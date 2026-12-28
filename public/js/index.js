@@ -1,8 +1,15 @@
-let users = []
+let users = [
+    {
+        nom:"siham",
+        email:"siham.zirari@gmail.com"
+    },
+     {
+        nom:"houda",
+        email:"houda.zirari@gmail.com"
+    }
+]
 function premiereLettreMajuscule(caractere){
    let letre1Majuscule = caractere.charAt(0).toUpperCase()
-   console.log(letre1Majuscule);
-   console.log(caractere.charAt());
    if (letre1Majuscule === caractere.charAt()) {
     return true
     
@@ -43,8 +50,32 @@ if (longeurTble === contour) {
 // }
 // console.log(longeurNomComplet("siham z"));
 
+// const checkSpecialCharPassword = (caractere4) => /^[@#-+*/]+$/.test(caractere4)
+// console.log(checkSpecialCharPassword("@"));
 
 const checkSpecialChar = (caractere4) => /^[a-zA-Z ]+$/.test(caractere4)
+function exestEmail(email){
+        let exest =
+    users.filter(e=>
+    e.email === email
+)
+console.log(test);
+    if (exest) {
+        return true
+    }else{
+        return false
+    }
+    // let exest =
+    // users.find((e)=>e.email === email)
+    // if (exest) {
+    //     return true
+    // }else{
+    //     return false
+    // }
+}
+
+
+
 
 
 
@@ -61,8 +92,8 @@ let userChoix =prompt("quelle fonction veux-tu ?")
       let fullName = prompt("entrer votre nom complet :")
       if (premiereLettreMajuscule(fullName.trim())) {
         if (chaqueLittreMajuscule(fullName.trim())) {
-            if (checkSpecialChar(fullName)) {
-                alert("bravo")
+            if (checkSpecialChar(fullName.trim())) {
+               
             }else{
                 alert("le nom complet ne doit pas contient les caractere")
             }
@@ -73,11 +104,25 @@ let userChoix =prompt("quelle fonction veux-tu ?")
         alert("première lettre doit etre majuscule")
       }
 }else if (userChoix === "Log In"){
-
+    let email = prompt("entrer votre password:")
+    let password = prompt("entrer le mot de passe")
+   let chek = users.filter(e=>
+    e.email === email && e.password ===password)
+     if (chek) {
+       
+     }
 }else if(userChoix === "Change Password"){
-    
+
+    let email = prompt("entrer votre password:")
+   let chek = users.filter(e=>
+    e.email === email )
+     if (chek) {
+        chek.password = prompt("entrer le nouveau password")
+     }else{
+        alert("ce email n'exeste pas ")
+     }
 }else if (userChoix === "exit"){
-     
+    
 }else{
     alert("vous devez choisir une fonction")
 }
