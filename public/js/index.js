@@ -93,7 +93,69 @@ let userChoix =prompt("quelle fonction veux-tu ?")
       if (premiereLettreMajuscule(fullName.trim())) {
         if (chaqueLittreMajuscule(fullName.trim())) {
             if (checkSpecialChar(fullName.trim())) {
-               
+                let email = prompt("entrer votre mail ")
+                let isEmail = email.trim().toLowerCase()
+                if (!isEmail.includes(" ")) {
+                    if (isEmail.length>=10 ) {
+                        if ( isEmail.includes("@")) {
+                            if (!exestEmail(isEmail)) {
+                                let age =prompt("entrer votre age :")
+                                if (age.trim()) {
+                                      if (!age.trim().includes(" ")) {
+                                    if (!isNaN(age.trim())) {
+                                        if (age.trim().length>0 || age.trim().length<3 ) {
+                                            let password = prompt("entrer password :")
+                                            if (password.trim()) {
+                                                if (!(password.trim().includes === " ")) {
+                                                    if (password.length>=8) {
+                                                    let confirmationMotPasse = prompt("confirmer le mot de passe :")
+                                                    if (confirmationMotPasse = password.trim) {
+                                                        let user = {
+                                                            nomComplete : fullName,
+                                                            email:email,
+                                                            age:age,
+                                                            motDePasse:password
+
+                                                        }
+                                                        users.push(user)
+                                                        console.log(users);
+                                                        
+                                                    }else{
+                                                        alert(" le compte ne doit pas être créé.")
+                                                    }
+                                                    }else{
+                                                        alert("password doit contient ou moins 8 caractere")
+                                                    }
+                                                }else{
+                                                    alert("password ne doit pas contien les espaces")
+                                                }
+                                            }else{
+                                                alert("doit remplir le champ")
+                                            }
+                                        }else{
+                                            alert("l'age ne doit pas contient 3 chifre ou un chifre négatife")
+                                        }
+                                    }else{
+                                        alert("age doit etre nombre")
+                                    }
+                                }else{
+                                    alert("l'age ne doit pas contient les espaces")
+                                }
+                                }else{
+                                    alert("vous devez remplir le champs")
+                                }
+                            }else{
+                                alert("email exeste déja")
+                            }
+                        }else{
+                            alert("l'email doit contient le caractère @ ")
+                        }
+                    }else{
+                        alert("email doit contient au moins 10 caractères")
+                    }
+                }else{
+                    alert("email ne doit pas contient les espaces")
+                }
             }else{
                 alert("le nom complet ne doit pas contient les caractere")
             }
