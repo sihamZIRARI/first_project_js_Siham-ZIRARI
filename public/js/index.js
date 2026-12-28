@@ -85,7 +85,8 @@ console.log(test);
 
 
 
-
+do {
+    
 
 let userChoix =prompt("quelle fonction veux-tu ?")
  if (userChoix === "Sign Up"){
@@ -171,7 +172,14 @@ let userChoix =prompt("quelle fonction veux-tu ?")
    let chek = users.filter(e=>
     e.email === email && e.password ===password)
      if (chek) {
+       switch (true) {
+        case value:
+            
+            break;
        
+        default:
+            break;
+       }
      }
 }else if(userChoix === "Change Password"){
 
@@ -184,9 +192,11 @@ let userChoix =prompt("quelle fonction veux-tu ?")
         alert("ce email n'exeste pas ")
      }
 }else if (userChoix === "exit"){
-    
+    break
 }else{
     alert("vous devez choisir une fonction")
 }
 
 
+
+} while (true);
